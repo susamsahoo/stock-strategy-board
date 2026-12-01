@@ -119,6 +119,12 @@
     box-shadow:0 4px 14px rgba(56,189,248,.22);
   }
   .phead h2{margin:0;font-size:1.02rem;font-weight:720;letter-spacing:-.025em;color:var(--strong)}
+  .phead .pdate{
+    font-size:.72rem;font-weight:600;letter-spacing:-.005em;color:#9BD8F7;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    padding:3px 9px;border-radius:999px;
+    border:1px solid rgba(56,189,248,.26);background:rgba(56,189,248,.09);
+  }
   .phead .pcount{
     margin-left:auto;font-size:.735rem;color:#8FA1BA;font-variant-numeric:tabular-nums;
     padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(19,27,46,.6);
@@ -141,6 +147,7 @@
   .card:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:0 16px 36px -12px rgba(2,6,23,.75)}
 
   .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .card-top .cdate{margin-left:auto;font-size:.7rem;color:#7E90A9;font-variant-numeric:tabular-nums;white-space:nowrap}
   .badge{
     display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
     font-size:.72rem;font-weight:650;color:var(--accent);
@@ -188,6 +195,7 @@
     .top{padding:22px 0 16px}
     h1{font-size:1.1rem}
     .grid{grid-template-columns:1fr}
+    .phead .pdate{font-size:.685rem;padding:2px 8px}
     .card{padding:14px 14px 13px 16px}
     .symbol{font-size:.98rem}
   }
@@ -212,9 +220,7 @@
       <div style="min-width:0">
         <h1>주식 대응 현황판</h1>
         <div class="sub">
-          <span>기준일 <b id="baseline">—</b></span>
-          <span class="sep" aria-hidden="true"></span>
-          <span>업데이트 <b id="updatedAt">—</b></span>
+          <span>인원별 최신 시장 참여 전략</span>
         </div>
       </div>
     </div>
@@ -258,12 +264,11 @@
 
   /* initial snapshot — used until the live sheet answers, and if it cannot be reached */
   var FALLBACK = {
-    baseline: "2026-12-01",
     items: [
-      { person: "전진형", acct: "장투계좌", symbol: "테슬라 · 스페이스X", strategy: "합산 비중 전체 20% 유지 (테슬라:스페이스X 비율 8:12 맞추기, 이번 주 안 완료)" },
-      { person: "전진형", acct: "단타계좌", symbol: "메타 · 테슬라", strategy: "분할 매수 진행 (다음 주까지 매수 완료)" },
-      { person: "전진형", acct: "단타계좌", symbol: "마벨 · SK하이닉스", strategy: "ADR 30 이상 & DI 상승일 때 매수 예정" },
-      { person: "전진형", acct: "연금", symbol: "SOL TOP2 → 미국AI테크TOP10", strategy: "기회 될 때 교체 매매" }
+      { person: "전진형", acct: "장투계좌", symbol: "테슬라 · 스페이스X", strategy: "합산 비중 전체 20% 유지 (테슬라:스페이스X 비율 8:12 맞추기, 이번 주 안 완료)", date: "2026-12-01" },
+      { person: "전진형", acct: "단타계좌", symbol: "메타 · 테슬라", strategy: "분할 매수 진행 (다음 주까지 매수 완료)", date: "2026-12-01" },
+      { person: "전진형", acct: "단타계좌", symbol: "마벨 · SK하이닉스", strategy: "ADR 30 이상 & DI 상승일 때 매수 예정", date: "2026-12-01" },
+      { person: "전진형", acct: "연금", symbol: "SOL TOP2 → 미국AI테크TOP10", strategy: "기회 될 때 교체 매매", date: "2026-12-01" }
     ]
   };
 
@@ -323,8 +328,15 @@
     return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
   }
 
-  /* header: 인원 | 구분 | 대상 종목 | 현재 전략 */
-  var COLS = { person: 0, acct: 1, symbol: 2, strategy: 3 };
+  /* 업데이트 열 값: 날짜로 읽히면 YYYY-MM-DD, 아니면 원문 그대로 */
+  function parseDate(s) {
+    var raw = String(s == null ? "" : s).trim();
+    if (!raw) return "";
+    return normalizeDate(raw) || raw;
+  }
+
+  /* header: 인원 | 구분 | 대상 종목 | 현재 전략 | 업데이트 */
+  var COLS = { person: 0, acct: 1, symbol: 2, strategy: 3, date: 4 };
 
   function mapHeader(cells) {
     var map = null;
@@ -334,13 +346,15 @@
       else if (k.indexOf("구분") === 0 || k.indexOf("계좌") >= 0) { map = map || {}; map.acct = i; }
       else if (k.indexOf("대상종목") === 0 || k.indexOf("종목") >= 0) { map = map || {}; map.symbol = i; }
       else if (k.indexOf("현재전략") === 0 || k.indexOf("전략") >= 0) { map = map || {}; map.strategy = i; }
+      else if (k.indexOf("업데이트") >= 0 || k.indexOf("수정일") >= 0 || k.indexOf("갱신") >= 0 || k === "일자") { map = map || {}; map.date = i; }
     });
     if (!map) return null;
     return {
       person: map.person != null ? map.person : COLS.person,
       acct: map.acct != null ? map.acct : COLS.acct,
       symbol: map.symbol != null ? map.symbol : COLS.symbol,
-      strategy: map.strategy != null ? map.strategy : COLS.strategy
+      strategy: map.strategy != null ? map.strategy : COLS.strategy,
+      date: map.date != null ? map.date : COLS.date
     };
   }
 
@@ -368,6 +382,7 @@
       var acct = (r[cols.acct] || "").trim();
       var symbol = (r[cols.symbol] || "").trim();
       var strategy = (r[cols.strategy] || "").trim();
+      var date = parseDate(r[cols.date]);
 
       if (person.charAt(0) === "※" || person.charAt(0) === "*") continue;
       if (person.indexOf("기준일") >= 0 || person.indexOf("주식 대응") >= 0) continue;
@@ -378,7 +393,8 @@
         person: person || "미지정",
         acct: acct,
         symbol: symbol,
-        strategy: strategy
+        strategy: strategy,
+        date: date
       });
     }
     if (!items.length) throw new Error("empty");
@@ -395,6 +411,21 @@
       if (list.indexOf(p) < 0) list.push(p);
     });
     return list;
+  }
+
+  function dateOf(item) { return (item && item.date) ? String(item.date).trim() : ""; }
+
+  /* 사람별 가장 최근 업데이트 일자 (YYYY-MM-DD 문자열이라 크기 비교 그대로 사용) */
+  function latestDate(list) {
+    var best = "";
+    list.forEach(function (i) { var d = dateOf(i); if (d && d > best) best = d; });
+    return best;
+  }
+
+  function dateCount(list) {
+    var seen = {}, n = 0;
+    list.forEach(function (i) { var d = dateOf(i); if (d && !seen[d]) { seen[d] = 1; n++; } });
+    return n;
   }
 
   /* ─────────────── rendering ─────────────── */
@@ -450,14 +481,16 @@
     "</div>";
   }
 
-  function cardHTML(item, idx) {
+  function cardHTML(item, idx, showDate) {
     var accent = colorFor(item.acct, idx);
     var style = "--accent:" + accent + ";--accent-soft:" + hexToRgba(accent, 0.13) + ";--accent-line:" + hexToRgba(accent, 0.34) + ";";
     var isSwap = (item.symbol || "").indexOf("→") >= 0 || (item.symbol || "").indexOf("->") >= 0;
+    var d = dateOf(item);
 
     return '<article class="card" style="' + style + '" data-acct="' + esc(item.acct) + '">' +
       '<div class="card-top">' +
         '<span class="badge"><span class="pip"></span>' + esc(item.acct || "계좌 미지정") + "</span>" +
+        (showDate && d ? '<span class="cdate" title="업데이트">' + esc(d) + "</span>" : "") +
       "</div>" +
       (!isSwap && item.symbol ? '<h3 class="symbol">' + esc(item.symbol) + "</h3>" : "") +
       (item.strategy ? '<p class="strategy">' + esc(item.strategy) + "</p>" : "") +
@@ -473,7 +506,7 @@
     var board = $("board");
 
     if (!items.length) {
-      board.innerHTML = '<div class="empty"><b>표시할 전략이 없습니다</b>시트의 인원·구분·대상 종목·현재 전략 칸을 확인해 주세요.</div>';
+      board.innerHTML = '<div class="empty"><b>표시할 전략이 없습니다</b>시트의 인원·구분·대상 종목·현재 전략·업데이트 칸을 확인해 주세요.</div>';
       return;
     }
 
@@ -483,13 +516,16 @@
 
     board.innerHTML = list.map(function (p, pi) {
       var mine = items.filter(function (i) { return (i.person || "미지정") === p; });
+      var upd = latestDate(mine);
+      var manyDates = dateCount(mine) > 1;
       return '<section class="person" style="animation-delay:' + Math.min(pi * 70, 210) + 'ms" data-person="' + esc(p) + '">' +
         '<div class="phead">' +
           '<span class="pava" aria-hidden="true">' + esc(initial(p)) + "</span>" +
           "<h2>" + esc(p) + "</h2>" +
+          (upd ? '<span class="pdate">업데이트 ' + esc(upd) + "</span>" : "") +
           '<span class="pcount">전략 ' + mine.length + "개</span>" +
         "</div>" +
-        '<div class="grid">' + mine.map(cardHTML).join("") + "</div>" +
+        '<div class="grid">' + mine.map(function (item, ci) { return cardHTML(item, ci, manyDates); }).join("") + "</div>" +
       "</section>";
     }).join("");
   }
@@ -497,7 +533,6 @@
   function renderAll() {
     renderFilters();
     renderBoard();
-    $("baseline").textContent = state.data.baseline || "—";
   }
 
   /* ─────────────── sync ─────────────── */
@@ -537,13 +572,11 @@
       state.at = new Date();
       renderAll();
       setBadge("ok", "실시간 시트 연동됨 · " + stamp());
-      $("updatedAt").textContent = stamp();
     }).catch(function (err) {
       state.live = false;
       state.at = new Date();
       if (!state.data || !state.data.items) state.data = FALLBACK;
       renderAll();
-      $("updatedAt").textContent = stamp() + " (오프라인)";
       setBadge("off", "오프라인 · 초기 데이터");
       console.warn("sheet sync failed:", err && err.message);
     }).then(function () {
@@ -566,7 +599,6 @@
   /* ─────────────── boot ─────────────── */
   state.data = FALLBACK;
   renderAll();
-  $("updatedAt").textContent = "초기 데이터";
   sync(false);
 
   setInterval(function () { sync(false); }, 5 * 60 * 1000);
