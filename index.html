@@ -99,7 +99,7 @@
   .stat::after{content:"";position:absolute;right:-16px;top:-24px;width:70px;height:70px;border-radius:50%;background:var(--tint,transparent);filter:blur(18px);opacity:.5}
   .stat .k{font-size:.71rem;color:var(--muted);letter-spacing:.005em}
   .stat .v{margin-top:3px;font-size:1.32rem;font-weight:750;letter-spacing:-.03em;color:var(--strong);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:5px}
-  .stat .v small{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .stat .v small{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
   @media (max-width:700px){
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stat .v{font-size:1.2rem}
@@ -125,7 +125,8 @@
   .chip .cnt{font-variant-numeric:tabular-nums;opacity:.62;font-weight:600;margin-left:5px;font-size:.73rem}
 
   /* ── cards ─────────────────────────────── */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:stretch}
+  @media (min-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
   .card{
     --accent:#38BDF8;--accent-soft:rgba(56,189,248,.13);--accent-line:rgba(56,189,248,.34);--accent2:#A78BFA;
     position:relative;display:flex;flex-direction:column;
@@ -222,8 +223,9 @@
 
   /* footer */
   footer{margin-top:34px;padding-top:18px;border-top:1px solid rgba(30,41,59,.8);font-size:.735rem;color:#6B7C95;line-height:1.7}
-  footer .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  footer .note{max-width:62ch}
+  footer .row{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:flex-start}
+  footer .note{max-width:66ch;flex:1 1 380px;word-break:keep-all}
+  footer .mark-line2{flex:0 0 auto}
   footer a{color:#7DD3FC;text-decoration:none;border-bottom:1px solid rgba(125,211,252,.25)}
   footer a:hover{border-bottom-color:#7DD3FC}
 
@@ -307,7 +309,7 @@
   <footer>
     <div class="row">
       <p class="note">개인 매매 계획을 정리한 현황판입니다. 투자 권유가 아니며, 매매 판단과 책임은 본인에게 있습니다.</p>
-      <p class="note" style="text-align:right;color:#5A6A82">Google Sheets <span style="color:#4B5A72">·</span> GitHub Pages</p>
+      <p class="note mark-line2" style="text-align:right;color:#5A6A82">Google Sheets <span style="color:#4B5A72">·</span> GitHub Pages</p>
     </div>
   </footer>
 </div>
