@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>주식 대응 현황판</title>
-<meta name="description" content="계좌별 대응 전략과 기한을 한눈에 보는 개인 매매 계획 현황판." />
+<meta name="description" content="사람별로 지금 어떤 전략으로 시장에 참여하고 있는지 한눈에 보는 현황판." />
 <meta property="og:title" content="주식 대응 현황판" />
-<meta property="og:description" content="계좌별 대응 전략과 기한을 한눈에." />
+<meta property="og:description" content="사람별 현재 매매 전략을 한눈에." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0B1020" />
 <meta name="robots" content="noindex, nofollow" />
@@ -24,7 +24,6 @@
     --emerald:#34D399;
     --amber:#FBBF24;
     --violet:#A78BFA;
-    --rose:#FB7185;
     --radius:18px;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -47,7 +46,7 @@
   .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px 40px}
 
   /* ── header ─────────────────────────────── */
-  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:30px 0 22px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:30px 0 20px}
   .brand{display:flex;gap:13px;align-items:center;min-width:0}
   .mark{
     width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
@@ -89,27 +88,10 @@
   .icon-btn.spin svg{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ── stats ─────────────────────────────── */
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
-  .stat{
-    position:relative;overflow:hidden;
-    border:1px solid var(--line);border-radius:15px;padding:13px 14px;
-    background:linear-gradient(170deg,rgba(19,27,46,.96),rgba(15,22,38,.78));
-  }
-  .stat::after{content:"";position:absolute;right:-16px;top:-24px;width:70px;height:70px;border-radius:50%;background:var(--tint,transparent);filter:blur(18px);opacity:.5}
-  .stat .k{font-size:.71rem;color:var(--muted);letter-spacing:.005em}
-  .stat .v{margin-top:3px;font-size:1.32rem;font-weight:750;letter-spacing:-.03em;color:var(--strong);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:5px}
-  .stat .v small{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
-  @media (max-width:700px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stat .v{font-size:1.2rem}
-  }
-
   /* ── filters ───────────────────────────── */
-  .filters{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
-  .fgroup{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
-  .fgroup::-webkit-scrollbar{display:none}
-  .fgroup .lead{font-size:.72rem;color:#64748B;align-self:center;white-space:nowrap;margin-right:2px;letter-spacing:.02em}
+  .filters{display:flex;gap:7px;overflow-x:auto;margin-bottom:22px;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .lead{font-size:.72rem;color:#64748B;align-self:center;white-space:nowrap;margin-right:2px;letter-spacing:.02em}
   .chip{
     flex:0 0 auto;cursor:pointer;appearance:none;
     padding:6px 13px;border-radius:999px;font-size:.79rem;font-weight:550;font-family:inherit;
@@ -124,45 +106,54 @@
   }
   .chip .cnt{font-variant-numeric:tabular-nums;opacity:.62;font-weight:600;margin-left:5px;font-size:.73rem}
 
+  /* ── person sections ───────────────────── */
+  .person{margin-bottom:28px;animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+  .person:last-child{margin-bottom:0}
+  @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  .phead{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(30,41,59,.9)}
+  .pava{
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;
+    font-size:.83rem;font-weight:800;color:#0B1020;letter-spacing:0;
+    background:linear-gradient(145deg,#9BE3FF,#7DB8F0);
+    box-shadow:0 4px 14px rgba(56,189,248,.22);
+  }
+  .phead h2{margin:0;font-size:1.02rem;font-weight:720;letter-spacing:-.025em;color:var(--strong)}
+  .phead .pcount{
+    margin-left:auto;font-size:.735rem;color:#8FA1BA;font-variant-numeric:tabular-nums;
+    padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(19,27,46,.6);
+  }
+
   /* ── cards ─────────────────────────────── */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:stretch}
   @media (min-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
   .card{
-    --accent:#38BDF8;--accent-soft:rgba(56,189,248,.13);--accent-line:rgba(56,189,248,.34);--accent2:#A78BFA;
+    --accent:#38BDF8;--accent-soft:rgba(56,189,248,.13);--accent-line:rgba(56,189,248,.34);
     position:relative;display:flex;flex-direction:column;
-    padding:17px 17px 15px 19px;
+    padding:15px 16px 14px 18px;
     border:1px solid var(--line);border-radius:var(--radius);
     background:linear-gradient(162deg,rgba(19,27,46,.97),rgba(14,21,37,.93));
     overflow:hidden;
-    animation:rise .34s cubic-bezier(.2,.7,.3,1) both;
     transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
   }
-  @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   .card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
   .card::after{content:"";position:absolute;right:-40px;top:-52px;width:150px;height:150px;border-radius:50%;background:var(--accent);opacity:.055;filter:blur(26px);pointer-events:none}
   .card:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:0 16px 36px -12px rgba(2,6,23,.75)}
 
-  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .badge{
     display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
     font-size:.72rem;font-weight:650;color:var(--accent);
     background:var(--accent-soft);border:1px solid var(--accent-line);
   }
   .badge .pip{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-  .status{
-    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-    padding:3px 9px;border-radius:999px;font-size:.71rem;font-weight:650;white-space:nowrap;
-  }
-  .status.run{color:#6EE7B7;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.28)}
-  .status.wait{color:#FCD34D;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.26)}
-  .status.cond{color:#C4B5FD;background:rgba(167,139,250,.11);border:1px solid rgba(167,139,250,.3)}
-  .status .dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 5px}
 
-  .symbol{margin:12px 0 0;font-size:1.06rem;font-weight:750;letter-spacing:-.025em;color:var(--strong);line-height:1.35;word-break:keep-all}
-  .strategy{margin:7px 0 0;font-size:.855rem;color:#B7C4D6;line-height:1.6;word-break:keep-all}
+  .symbol{margin:0;font-size:1.02rem;font-weight:730;letter-spacing:-.025em;color:var(--strong);line-height:1.35;word-break:keep-all}
+  .strategy{margin:6px 0 0;font-size:.85rem;color:#B7C4D6;line-height:1.6;word-break:keep-all}
+  .strategy .hl{color:#CBD5E1;font-weight:650}
 
   /* ratio visual */
-  .ratio{margin:13px 0 2px;padding:11px 12px 10px;border-radius:12px;background:rgba(11,16,32,.6);border:1px solid var(--line)}
+  .ratio{margin:12px 0 0;padding:10px 12px 9px;border-radius:12px;background:rgba(11,16,32,.6);border:1px solid var(--line)}
   .ratio-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.735rem;color:var(--muted);margin-bottom:7px}
   .ratio-head b{color:var(--strong);font-weight:700;font-variant-numeric:tabular-nums}
   .ratio-head .total{color:#7DD3FC;font-weight:650}
@@ -174,69 +165,31 @@
   .ratio-foot .tick{width:2px;height:9px;border-radius:2px;background:#38BDF8;opacity:.8}
 
   /* swap visual */
-  .swap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 2px}
-  .swap .pill{
-    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:10px;
-    font-size:.78rem;font-weight:650;letter-spacing:-.01em;
-  }
-  .swap .out{color:#CBD5E1;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.24);text-decoration:line-through;text-decoration-color:rgba(148,163,184,.5);text-decoration-thickness:1px}
+  .swap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+  .swap .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:10px;font-size:.78rem;font-weight:650;letter-spacing:-.01em}
+  .swap .out{color:#CBD5E1;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.24)}
   .swap .in{color:#FDE68A;background:rgba(251,191,36,.11);border:1px solid rgba(251,191,36,.32)}
   .swap .arrow{color:#5B6B85;font-size:.9rem;line-height:1}
 
-  /* trigger chips */
-  .trig{margin:13px 0 2px;padding:11px 12px;border-radius:12px;background:rgba(167,139,250,.055);border:1px solid rgba(167,139,250,.2)}
-  .trig .label{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#A78BFA;opacity:.85;margin-bottom:7px;font-weight:700}
-  .trig .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .trig .c{font-size:.755rem;font-weight:600;color:#DDD3FE;background:rgba(167,139,250,.13);border:1px solid rgba(167,139,250,.28);padding:4px 9px;border-radius:8px}
-
-  /* meta */
-  .meta{
-    margin-top:auto;padding-top:13px;
-    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-    border-top:1px dashed rgba(45,60,86,.75);
-    font-size:.78rem;color:var(--muted);
-  }
-  .meta .when{display:inline-flex;align-items:center;gap:6px;min-width:0}
-  .meta svg{flex:0 0 auto;opacity:.6}
-  .dday{
-    margin-left:auto;flex:0 0 auto;
-    padding:2px 8px;border-radius:7px;
-    font-size:.735rem;font-weight:750;font-variant-numeric:tabular-nums;
-    color:#7DD3FC;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.26);
-  }
-  .dday.soon{color:#FCD34D;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.28)}
-  .dday.urgent{color:#FDA4AF;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.3)}
-  .dday.done{color:#94A3B8;background:rgba(148,163,184,.10);border-color:rgba(148,163,184,.24)}
-  .who{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:.735rem;color:#8C9CB6}
-  .who .ava{
-    width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
-    font-size:.65rem;font-weight:800;color:#0B1020;
-    background:linear-gradient(145deg,#94A3B8,#CBD5E1);
-  }
-
   /* empty */
   .empty{
-    grid-column:1/-1;text-align:center;padding:54px 20px;border:1px dashed var(--line);
+    text-align:center;padding:54px 20px;border:1px dashed var(--line);
     border-radius:var(--radius);color:var(--muted);font-size:.86rem;background:rgba(19,27,46,.35);
   }
   .empty b{display:block;color:#CBD5E1;font-size:.95rem;margin-bottom:5px}
 
   /* footer */
-  footer{margin-top:34px;padding-top:18px;border-top:1px solid rgba(30,41,59,.8);font-size:.735rem;color:#6B7C95;line-height:1.7}
+  footer{margin-top:32px;padding-top:18px;border-top:1px solid rgba(30,41,59,.8);font-size:.735rem;color:#6B7C95;line-height:1.7}
   footer .row{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:flex-start}
   footer .note{max-width:66ch;flex:1 1 380px;word-break:keep-all}
-  footer .mark-line2{flex:0 0 auto}
-  footer a{color:#7DD3FC;text-decoration:none;border-bottom:1px solid rgba(125,211,252,.25)}
-  footer a:hover{border-bottom-color:#7DD3FC}
-
-  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
   @media (max-width:430px){
     .wrap{padding:0 14px 32px}
     .top{padding:22px 0 16px}
     h1{font-size:1.1rem}
     .grid{grid-template-columns:1fr}
-    .card{padding:16px 15px 14px 17px}
+    .card{padding:14px 14px 13px 16px}
+    .symbol{font-size:.98rem}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -278,38 +231,14 @@
     </div>
   </header>
 
-  <section class="stats" aria-label="요약">
-    <div class="stat" style="--tint:rgba(56,189,248,.5)">
-      <div class="k">대응 항목</div>
-      <div class="v"><span id="statTotal">—</span><small>건</small></div>
-    </div>
-    <div class="stat" style="--tint:rgba(52,211,153,.5)">
-      <div class="k">진행 중</div>
-      <div class="v"><span id="statRun" style="color:#6EE7B7">—</span><small>건</small></div>
-    </div>
-    <div class="stat" style="--tint:rgba(167,139,250,.5)">
-      <div class="k">대기</div>
-      <div class="v"><span id="statWait" style="color:#C4B5FD">—</span><small>건</small></div>
-    </div>
-    <div class="stat" style="--tint:rgba(251,191,36,.5)">
-      <div class="k">가장 임박한 기한</div>
-      <div class="v"><span id="statNext">—</span></div>
-    </div>
-  </section>
+  <nav class="filters" id="personFilters" role="group" aria-label="인원"></nav>
 
-  <section class="filters" aria-label="필터">
-    <div class="fgroup" id="personFilters" role="group" aria-label="담당자"></div>
-    <div class="fgroup" id="statusFilters" role="group" aria-label="상태"></div>
-  </section>
-
-  <main>
-    <div class="grid" id="grid" aria-live="polite"></div>
-  </main>
+  <main id="board" aria-live="polite"></main>
 
   <footer>
     <div class="row">
       <p class="note">개인 매매 계획을 정리한 현황판입니다. 투자 권유가 아니며, 매매 판단과 책임은 본인에게 있습니다.</p>
-      <p class="note mark-line2" style="text-align:right;color:#5A6A82">Google Sheets <span style="color:#4B5A72">·</span> GitHub Pages</p>
+      <p class="note" style="text-align:right;color:#5A6A82;flex:0 0 auto">Google Sheets <span style="color:#4B5A72">·</span> GitHub Pages</p>
     </div>
   </footer>
 </div>
@@ -331,26 +260,26 @@
   var FALLBACK = {
     baseline: "2026-12-01",
     items: [
-      { acct: "장투계좌", symbol: "테슬라 · 스페이스X", strategy: "합산 비중 전체 20% 유지 (테슬라:스페이스X 비율 8:12 맞추기)", timing: "이번 주 안 완료 (~12/06)", status: "진행 중", note: "전진형" },
-      { acct: "단타계좌", symbol: "메타 · 테슬라", strategy: "분할 매수 진행", timing: "다음 주까지 매수 완료 (~12/13)", status: "진행 중", note: "전진형" },
-      { acct: "단타계좌", symbol: "마벨 · SK하이닉스", strategy: "ADR 30 이상 & DI 상승일 때 매수 예정", timing: "조건 충족 시", status: "대기", note: "전진형" },
-      { acct: "연금", symbol: "SOL TOP2 → 미국AI테크TOP10", strategy: "SOL TOP2를 미국AI테크TOP10으로 교체 매매", timing: "기회 될 때", status: "대기", note: "전진형" }
+      { person: "전진형", acct: "장투계좌", symbol: "테슬라 · 스페이스X", strategy: "합산 비중 전체 20% 유지 (테슬라:스페이스X 비율 8:12 맞추기, 이번 주 안 완료)" },
+      { person: "전진형", acct: "단타계좌", symbol: "메타 · 테슬라", strategy: "분할 매수 진행 (다음 주까지 매수 완료)" },
+      { person: "전진형", acct: "단타계좌", symbol: "마벨 · SK하이닉스", strategy: "ADR 30 이상 & DI 상승일 때 매수 예정" },
+      { person: "전진형", acct: "연금", symbol: "SOL TOP2 → 미국AI테크TOP10", strategy: "기회 될 때 교체 매매" }
     ]
   };
 
   /* ─────────────── helpers ─────────────── */
-  var PALETTE = ["#38BDF8", "#34D399", "#FBBF24", "#A78BFA", "#FB7185", "#2DD4BF", "#F472B6", "#60A5FA"];
-  var KNOWN_ACCOUNTS = { "장투계좌": 0, "단타계좌": 1, "연금": 2 };
+  var KNOWN_ACCOUNTS = { "장투계좌": "#38BDF8", "단타계좌": "#34D399", "연금": "#FBBF24" };
+  var PALETTE = ["#A78BFA", "#FB7185", "#2DD4BF", "#60A5FA", "#F472B6"];
   var $ = function (id) { return document.getElementById(id); };
 
   function hexToRgba(hex, a) {
     var h = hex.replace("#", "");
-    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     var n = parseInt(h, 16);
     return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
   }
   function colorFor(acct, idx) {
-    if (Object.prototype.hasOwnProperty.call(KNOWN_ACCOUNTS, acct)) return PALETTE[KNOWN_ACCOUNTS[acct]];
+    if (Object.prototype.hasOwnProperty.call(KNOWN_ACCOUNTS, acct)) return KNOWN_ACCOUNTS[acct];
+    if (!acct) return PALETTE[idx % PALETTE.length];
     var h = 0;
     for (var i = 0; i < acct.length; i++) h = (h * 31 + acct.charCodeAt(i)) % 9973;
     return PALETTE[h % PALETTE.length];
@@ -394,33 +323,62 @@
     return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
   }
 
+  /* header: 인원 | 구분 | 대상 종목 | 현재 전략 */
+  var COLS = { person: 0, acct: 1, symbol: 2, strategy: 3 };
+
+  function mapHeader(cells) {
+    var map = null;
+    cells.forEach(function (c, i) {
+      var k = c.replace(/\s|\(|\)/g, "");
+      if (k.indexOf("인원") === 0 || k.indexOf("담당") === 0) { map = map || {}; map.person = i; }
+      else if (k.indexOf("구분") === 0 || k.indexOf("계좌") >= 0) { map = map || {}; map.acct = i; }
+      else if (k.indexOf("대상종목") === 0 || k.indexOf("종목") >= 0) { map = map || {}; map.symbol = i; }
+      else if (k.indexOf("현재전략") === 0 || k.indexOf("전략") >= 0) { map = map || {}; map.strategy = i; }
+    });
+    if (!map) return null;
+    return {
+      person: map.person != null ? map.person : COLS.person,
+      acct: map.acct != null ? map.acct : COLS.acct,
+      symbol: map.symbol != null ? map.symbol : COLS.symbol,
+      strategy: map.strategy != null ? map.strategy : COLS.strategy
+    };
+  }
+
   function buildFromCSV(text) {
-    var rows = parseCSV(text), baseline = null, headerIdx = -1, items = [], i, r, j;
+    var rows = parseCSV(text), baseline = null, headerIdx = -1, cols = COLS, items = [], i, r;
 
     for (i = 0; i < rows.length; i++) {
-      j = rows[i].join(" ");
-      var dm = j.match(/기준일\s*[:：]?\s*([0-9]{4}[.\-\/][0-9]{1,2}[.\-\/][0-9]{1,2})/);
+      var joined = rows[i].join(" ");
+      var dm = joined.match(/기준일\s*[:：]?\s*([0-9]{4}[.\-\/][0-9]{1,2}[.\-\/][0-9]{1,2})/);
       if (dm) baseline = normalizeDate(dm[1]);
-      if (headerIdx < 0 && rows[i][0] && rows[i][0].replace(/\s/g, "").indexOf("구분") === 0) headerIdx = i;
+      if (headerIdx < 0) {
+        var first = (rows[i][0] || "").replace(/\s/g, "");
+        if (first.indexOf("인원") === 0 || first.indexOf("구분") === 0) {
+          headerIdx = i;
+          var mapped = mapHeader(rows[i]);
+          if (mapped) cols = mapped;
+        }
+      }
     }
 
     var start = headerIdx >= 0 ? headerIdx + 1 : 0;
     for (i = start; i < rows.length; i++) {
       r = rows[i];
-      var acct = (r[0] || "").trim();
-      if (!acct) continue;
-      if (acct.charAt(0) === "※" || acct.charAt(0) === "*") continue;
-      if (acct.indexOf("기준일") >= 0 || acct.indexOf("주식 대응") >= 0) continue;
-      var symbol = (r[1] || "").trim();
-      var strategy = (r[2] || "").trim();
+      var person = (r[cols.person] || "").trim();
+      var acct = (r[cols.acct] || "").trim();
+      var symbol = (r[cols.symbol] || "").trim();
+      var strategy = (r[cols.strategy] || "").trim();
+
+      if (person.charAt(0) === "※" || person.charAt(0) === "*") continue;
+      if (person.indexOf("기준일") >= 0 || person.indexOf("주식 대응") >= 0) continue;
       if (!symbol && !strategy) continue;
+      if (acct.indexOf("※") === 0 || acct.indexOf("*") === 0) continue;
+
       items.push({
+        person: person || "미지정",
         acct: acct,
         symbol: symbol,
-        strategy: strategy,
-        timing: (r[3] || "").trim(),
-        status: (r[4] || "").trim(),
-        note: (r[5] || "").trim()
+        strategy: strategy
       });
     }
     if (!items.length) throw new Error("empty");
@@ -428,100 +386,28 @@
   }
 
   /* ─────────────── state ─────────────── */
-  var state = { data: FALLBACK, person: "전체", status: "전체", live: false, at: null };
+  var state = { data: FALLBACK, person: "전체", live: false, at: null };
 
-  function todayMid() {
-    var n = new Date();
-    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
-  }
-  function dateFromTiming(timing, baseYear) {
-    var m = String(timing || "").match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})/);
-    if (!m) return null;
-    var y = baseYear || new Date().getFullYear();
-    var d = new Date(y, parseInt(m[1], 10) - 1, parseInt(m[2], 10));
-    if ((todayMid() - d) > 180 * 864e5 && !baseYear) d.setFullYear(y + 1);
-    return d;
-  }
-  function daysFromToday(d) {
-    return Math.round((d - todayMid()) / 864e5);
-  }
-  function ddayLabel(d) {
-    var n = daysFromToday(d);
-    if (n === 0) return { text: "D-DAY", cls: "soon" };
-    if (n > 0) return { text: "D-" + n, cls: n <= 3 ? "urgent" : n <= 7 ? "soon" : "" };
-    return { text: "D+" + Math.abs(n), cls: "done" };
-  }
-  function isConditional(item) {
-    var t = (item.timing || "") + " " + (item.strategy || "");
-    return /조건|트리거|시\s*$/.test(item.timing || "") || /\bADR\b|DI\s*상승|조건\s*충족/.test(t);
+  function people(items) {
+    var list = [];
+    items.forEach(function (i) {
+      var p = i.person || "미지정";
+      if (list.indexOf(p) < 0) list.push(p);
+    });
+    return list;
   }
 
   /* ─────────────── rendering ─────────────── */
-  function renderStats() {
-    var items = state.data.items || [];
-    var run = items.filter(function (i) { return /진행/.test(i.status); }).length;
-    var wait = items.length - run;
-    $("statTotal").textContent = items.length;
-    $("statRun").textContent = run;
-    $("statWait").textContent = wait;
-
-    var year = state.data.baseline ? parseInt(state.data.baseline.slice(0, 4), 10) : null;
-    var next = null, nextItem = null;
-    items.forEach(function (it) {
-      var d = dateFromTiming(it.timing, year);
-      if (!d) return;
-      var n = daysFromToday(d);
-      if (n < 0) return;
-      if (!next || d < next) { next = d; nextItem = it; }
-    });
-    var box = $("statNext");
-    if (next) {
-      var dd = ddayLabel(next);
-      box.innerHTML = '<span style="color:' + (dd.cls === "urgent" ? "#FDA4AF" : "#FCD34D") + '">' + esc(dd.text) + "</span>" +
-        '<small>' + ("0" + (next.getMonth() + 1)).slice(-2) + "/" + ("0" + next.getDate()).slice(-2) + "</small>";
-      box.parentElement.title = nextItem ? nextItem.symbol : "";
-    } else {
-      box.textContent = "—";
-      box.parentElement.removeAttribute("title");
-    }
-
-    $("baseline").textContent = state.data.baseline || "—";
-  }
-
   function renderFilters() {
     var items = state.data.items || [];
-    var people = [];
-    items.forEach(function (i) {
-      var p = i.note || "미지정";
-      if (people.indexOf(p) < 0) people.push(p);
-    });
-
-    var pf = $("personFilters");
-    var html = '<span class="lead">담당</span>';
+    var list = people(items);
+    var html = '<span class="lead">인원</span>';
     html += '<button class="chip" type="button" data-person="전체" aria-pressed="' + (state.person === "전체") + '">전체<span class="cnt">' + items.length + "</span></button>";
-    people.forEach(function (p) {
-      var c = items.filter(function (i) { return (i.note || "미지정") === p; }).length;
+    list.forEach(function (p) {
+      var c = items.filter(function (i) { return (i.person || "미지정") === p; }).length;
       html += '<button class="chip" type="button" data-person="' + esc(p) + '" aria-pressed="' + (state.person === p) + '">' + esc(p) + '<span class="cnt">' + c + "</span></button>";
     });
-    pf.innerHTML = html;
-
-    var sf = $("statusFilters");
-    var statuses = ["전체"];
-    items.forEach(function (i) { if (i.status && statuses.indexOf(i.status) < 0) statuses.push(i.status); });
-    var sh = '<span class="lead">상태</span>';
-    statuses.forEach(function (s) {
-      var c = s === "전체" ? items.length : items.filter(function (i) { return i.status === s; }).length;
-      sh += '<button class="chip" type="button" data-status="' + esc(s) + '" aria-pressed="' + (state.status === s) + '">' + esc(s) + '<span class="cnt">' + c + "</span></button>";
-    });
-    sf.innerHTML = sh;
-  }
-
-  function statusPill(item) {
-    var cond = isConditional(item) && !/진행/.test(item.status);
-    if (cond) return '<span class="status cond"><span class="dot"></span>' + esc(item.status || "조건 대기") + "</span>";
-    if (/진행/.test(item.status)) return '<span class="status run"><span class="dot"></span>진행 중</span>';
-    if (/완료/.test(item.status)) return '<span class="status run"><span class="dot"></span>완료</span>';
-    return '<span class="status wait"><span class="dot"></span>' + esc(item.status || "대기") + "</span>";
+    $("personFilters").innerHTML = html;
   }
 
   function ratioBlock(item) {
@@ -564,65 +450,54 @@
     "</div>";
   }
 
-  function triggerBlock(item) {
-    if (!isConditional(item)) return "";
-    var parts = (item.strategy || "").split(/\s*&\s*|\s+and\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (parts.length < 2) return "";
-    return '<div class="trig"><span class="label">진입 조건</span><div class="chips">' +
-      parts.map(function (p) { return '<span class="c">' + esc(p) + "</span>"; }).join("") +
-      "</div></div>";
-  }
-
   function cardHTML(item, idx) {
     var accent = colorFor(item.acct, idx);
     var style = "--accent:" + accent + ";--accent-soft:" + hexToRgba(accent, 0.13) + ";--accent-line:" + hexToRgba(accent, 0.34) + ";";
-    var year = state.data.baseline ? parseInt(state.data.baseline.slice(0, 4), 10) : null;
-    var d = dateFromTiming(item.timing, year);
-    var dd = d ? ddayLabel(d) : null;
-    var showSymbol = (item.symbol || "").indexOf("→") < 0 && (item.symbol || "").indexOf("->") < 0;
+    var isSwap = (item.symbol || "").indexOf("→") >= 0 || (item.symbol || "").indexOf("->") >= 0;
 
     return '<article class="card" style="' + style + '" data-acct="' + esc(item.acct) + '">' +
       '<div class="card-top">' +
-        '<span class="badge"><span class="pip"></span>' + esc(item.acct) + "</span>" +
-        statusPill(item) +
+        '<span class="badge"><span class="pip"></span>' + esc(item.acct || "계좌 미지정") + "</span>" +
       "</div>" +
-      (showSymbol ? '<h2 class="symbol">' + esc(item.symbol) + "</h2>" : "") +
+      (!isSwap && item.symbol ? '<h3 class="symbol">' + esc(item.symbol) + "</h3>" : "") +
       (item.strategy ? '<p class="strategy">' + esc(item.strategy) + "</p>" : "") +
       swapBlock(item) +
       ratioBlock(item) +
-      triggerBlock(item) +
-      '<div class="meta">' +
-        '<span class="when">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6V12l3 1.9"/></svg>' +
-          esc(item.timing || "기한 미정") +
-        "</span>" +
-        (dd ? '<span class="dday ' + dd.cls + '">' + dd.text + "</span>" : "") +
-      "</div>" +
-      (item.note ? '<div class="who"><span class="ava">' + esc(initial(item.note)) + "</span>" + esc(item.note) + "</div>" : "") +
     "</article>";
   }
 
-  function renderCards() {
+  function renderBoard() {
     var items = (state.data.items || []).filter(function (i) {
-      var okP = state.person === "전체" || (i.note || "미지정") === state.person;
-      var okS = state.status === "전체" || i.status === state.status;
-      return okP && okS;
+      return state.person === "전체" || (i.person || "미지정") === state.person;
     });
-    var grid = $("grid");
+    var board = $("board");
+
     if (!items.length) {
-      grid.innerHTML = '<div class="empty"><b>조건에 맞는 항목이 없습니다</b>다른 담당자나 상태를 선택해 보세요.</div>';
+      board.innerHTML = '<div class="empty"><b>표시할 전략이 없습니다</b>시트의 인원·구분·대상 종목·현재 전략 칸을 확인해 주세요.</div>';
       return;
     }
-    grid.innerHTML = items.map(cardHTML).join("");
-    Array.prototype.forEach.call(grid.children, function (el, i) {
-      el.style.animationDelay = Math.min(i * 45, 260) + "ms";
-    });
+
+    var list = people(items);
+    var order = {};
+    items.forEach(function (i) { order[i.person || "미지정"] = true; });
+
+    board.innerHTML = list.map(function (p, pi) {
+      var mine = items.filter(function (i) { return (i.person || "미지정") === p; });
+      return '<section class="person" style="animation-delay:' + Math.min(pi * 70, 210) + 'ms" data-person="' + esc(p) + '">' +
+        '<div class="phead">' +
+          '<span class="pava" aria-hidden="true">' + esc(initial(p)) + "</span>" +
+          "<h2>" + esc(p) + "</h2>" +
+          '<span class="pcount">전략 ' + mine.length + "개</span>" +
+        "</div>" +
+        '<div class="grid">' + mine.map(cardHTML).join("") + "</div>" +
+      "</section>";
+    }).join("");
   }
 
   function renderAll() {
-    renderStats();
     renderFilters();
-    renderCards();
+    renderBoard();
+    $("baseline").textContent = state.data.baseline || "—";
   }
 
   /* ─────────────── sync ─────────────── */
@@ -662,6 +537,7 @@
       state.at = new Date();
       renderAll();
       setBadge("ok", "실시간 시트 연동됨 · " + stamp());
+      $("updatedAt").textContent = stamp();
     }).catch(function (err) {
       state.live = false;
       state.at = new Date();
@@ -673,19 +549,16 @@
     }).then(function () {
       syncing = false;
       btn.classList.remove("spin");
-      if (state.live) $("updatedAt").textContent = stamp();
     });
   }
 
   /* ─────────────── events ─────────────── */
-  document.addEventListener("click", function (e) {
+  $("personFilters").addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest(".chip") : null;
     if (!t) return;
-    if (t.hasAttribute("data-person")) { state.person = t.getAttribute("data-person"); }
-    else if (t.hasAttribute("data-status")) { state.status = t.getAttribute("data-status"); }
-    else return;
+    state.person = t.getAttribute("data-person");
     renderFilters();
-    renderCards();
+    renderBoard();
   });
 
   $("syncBtn").addEventListener("click", function () { sync(true); });
